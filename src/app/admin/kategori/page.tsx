@@ -41,7 +41,7 @@ export default function KategoriPage() {
     return (
         <div>
             <div className="d-flex justify-content-between">
-                <h4>Data Kategori Gitar</h4>
+                <h4>Data Kategori Kopi</h4>
                 <Link href={'/admin/kategori/create'}>
                     <button type="button" className="btn btn-primary">Tambah Kategori</button>
                 </Link>

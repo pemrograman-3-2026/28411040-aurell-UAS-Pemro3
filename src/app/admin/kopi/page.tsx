@@ -13,7 +13,7 @@ export interface ISupplier {
     phone?: string
 }
 
-interface IGitar {
+interface IKopi {
     id: number
     name: string
     description?: string
@@ -29,8 +29,8 @@ interface IGitar {
     supplier: ISupplier
 }
 
-export default function AdminGitarPage() {
-    const [gitars, setGitars] = useState<IGitar[]>([])
+export default function AdminKopiPage() {
+    const [kopis, setKopis] = useState<IKopi[]>([])
 
     useEffect(() => {
         getData()
@@ -38,18 +38,18 @@ export default function AdminGitarPage() {
 
     const getData = async () => {
         try {
-            const res = await api.get('guitar')
-            setGitars(res.data.data as IGitar[])
+            const res = await api.get('kopi')
+            setKopis(res.data.data as IKopi[])
         } catch (error) {
             console.log(error)
         }
     }
 
     const deleteData = async (id: number) => {
-        const isAgree = confirm('Yakin ingin menghapus gitar ini?')
+        const isAgree = confirm('Yakin ingin menghapus kopi ini?')
         if (isAgree) {
             try {
-                const res = await api.delete(`guitar/${id}`);
+                const res = await api.delete(`kopi/${id}`);
                 showToast(res.data.message, 'success');
                 getData()
             } catch (error: any) {
@@ -61,9 +61,9 @@ export default function AdminGitarPage() {
     return (
         <div>
             <div className="d-flex justify-content-between">
-                <h4>Data Gitar</h4>
-                <Link href={'/admin/gitar/create'}>
-                    <button type="button" className="btn btn-success">Tambah Gitar</button>
+                <h4>Data Kopi</h4>
+                <Link href={'/admin/kopi/create'}>
+                    <button type="button" className="btn btn-success">Tambah Kopi</button>
                 </Link>
             </div>
 
@@ -72,8 +72,8 @@ export default function AdminGitarPage() {
                     <tr>
                         <td>Nama</td>
                         <td>Brand</td>
-                        <td>Tipe</td>
-                        <td>Senar</td>
+                        <td>Jenis</td>
+                        <td>Berat</td>
                         <td>Kategori</td>
                         <td>Supplier</td>
                         <td>Harga</td>
@@ -83,13 +83,13 @@ export default function AdminGitarPage() {
                     </tr>
                 </thead>
                 <tbody>
-                    {gitars.map((item) => {
+                    {kopis.map((item) => {
                         return (
                             <tr key={item.id}>
                                 <td>{item.name}</td>
                                 <td>{item.brand}</td>
                                 <td>{item.type}</td>
-                                <td>{item.strings} Senar</td>
+                                <td>{item.strings} Gram</td>
                                 <td>{item.category?.name}</td>
                                 <td>{item.supplier?.name}</td>
                                 <td>Rp {Number(item.price).toLocaleString()}</td>
@@ -108,7 +108,7 @@ export default function AdminGitarPage() {
                                 </td>
                                 <td>
                                     <div className="d-flex gap-2">
-                                        <Link href={`/admin/gitar/edit/${item.id}`}>
+                                        <Link href={`/admin/kopi/edit/${item.id}`}>
                                             <button type="button" className="btn btn-primary btn-sm">Edit</button>
                                         </Link>
                                         <button onClick={() => deleteData(item.id)} type="button" className="btn btn-danger btn-sm">Delete</button>

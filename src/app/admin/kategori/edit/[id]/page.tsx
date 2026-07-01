@@ -37,7 +37,7 @@ export default function EditKategoriPage() {
 
     return (
         <div>
-            <h4>Edit Kategori Gitar</h4>
+            <h4>Edit Kategori Kopi</h4>
 
             <div className="row mt-4">
                 <div className="col-md-6">
@@ -49,7 +49,7 @@ export default function EditKategoriPage() {
                                 className="form-control form-control-sm py-2"
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
-                                placeholder="Contoh: Akustik, Elektrik, Bass"
+                                placeholder="Contoh: Arabica, Robusta, Blend"
                                 required
                             />
                         </div>

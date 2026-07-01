@@ -4,7 +4,7 @@ import Link from "next/link"
 import { useEffect, useState } from "react"
 
 export default function CustomerDashboardPage() {
-    const [gitars, setGitars] = useState<any[]>([])
+    const [kopis, setKopis] = useState<any[]>([])
     const [transactions, setTransactions] = useState<any[]>([])
 
     useEffect(() => {
@@ -21,8 +21,8 @@ export default function CustomerDashboardPage() {
 
     const fetchData = async () => {
         try {
-            const gitarRes = await api.get('guitar')
-            setGitars((gitarRes.data.data || []).slice(0, 5))
+            const kopiRes = await api.get('kopi')
+            setKopis((kopiRes.data.data || []).slice(0, 5))
 
             const user = getUserFromCookie()
             if (user) {
@@ -37,12 +37,12 @@ export default function CustomerDashboardPage() {
     return (
         <>
             <h4>Selamat Datang</h4>
-            <p className="text-muted small">Gunakan menu di samping untuk menjelajahi katalog gitar atau melihat riwayat transaksi Anda.</p>
+            <p className="text-muted small">Gunakan menu di samping untuk menjelajahi katalog kopi atau melihat riwayat transaksi Anda.</p>
 
             {/* Gitar Terbaru */}
             <div className="card border-0 shadow-sm mt-4">
                 <div className="card-header bg-white d-flex justify-content-between align-items-center">
-                    <span className="fw-semibold small">Gitar Terbaru</span>
+                    <span className="fw-semibold small">Kopi Terbaru</span>
                     <Link href="/customer/katalog" className="btn btn-success btn-sm">Lihat Semua</Link>
                 </div>
                 <div className="card-body p-0">
@@ -51,16 +51,16 @@ export default function CustomerDashboardPage() {
                             <tr>
                                 <td>Nama</td>
                                 <td>Brand</td>
-                                <td>Tipe</td>
+                                <td>Jenis</td>
                                 <td>Harga</td>
                                 <td>Stok</td>
                                 <td>Aksi</td>
                             </tr>
                         </thead>
                         <tbody>
-                            {gitars.length === 0 ? (
-                                <tr><td colSpan={6} className="text-muted text-center">Belum ada data gitar.</td></tr>
-                            ) : gitars.map((g: any) => (
+                            {kopis.length === 0 ? (
+                                <tr><td colSpan={6} className="text-muted text-center">Belum ada data kopi.</td></tr>
+                            ) : kopis.map((g: any) => (
                                 <tr key={g.id}>
                                     <td>{g.name}</td>
                                     <td>{g.brand}</td>
@@ -112,7 +112,7 @@ export default function CustomerDashboardPage() {
                                     <td>
                                         {trx.items?.map((item: any) => (
                                             <div key={item.id} className="small">
-                                                {item.guitar?.name} x{item.quantity}
+                                                {item.kopi?.name} x{item.quantity}
                                             </div>
                                         ))}
                                     </td>

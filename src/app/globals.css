@@ -1,7 +1,7 @@
 .sidebar {
   width: 250px;
   min-height: 100vh;
-  background: linear-gradient(180deg, #1e2a3a 0%, #16202e 100%);
+  background: linear-gradient(180deg, #3d2b1f 0%, #2c1e14 100%);
   color: white;
   flex-shrink: 0;
   transition:
@@ -48,8 +48,8 @@
 }
 
 .sidebar .nav-link.active {
-  background: rgba(99, 179, 237, 0.15);
-  color: #63b3ed;
+  background: rgba(212, 163, 115, 0.15);
+  color: #d4a373;
   font-weight: 500;
 }
 

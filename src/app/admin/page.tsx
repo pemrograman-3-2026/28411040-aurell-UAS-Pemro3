@@ -3,7 +3,7 @@ import { api } from "@/lib/axios"
 import { useEffect, useState } from "react"
 
 export default function AdminDashboardPage() {
-    const [totalGitar, setTotalGitar] = useState(0)
+    const [totalKopi, setTotalKopi] = useState(0)
     const [totalKategori, setTotalKategori] = useState(0)
     const [totalSupplier, setTotalSupplier] = useState(0)
     const [totalTransaksi, setTotalTransaksi] = useState(0)
@@ -16,20 +16,20 @@ export default function AdminDashboardPage() {
 
     const fetchData = async () => {
         try {
-            const [gitarRes, kategoriRes, supplierRes, transaksiRes] = await Promise.all([
-                api.get('guitar'),
+            const [kopiRes, kategoriRes, supplierRes, transaksiRes] = await Promise.all([
+                api.get('kopi'),
                 api.get('kategori'),
                 api.get('supplier'),
                 api.get('transaction'),
             ])
-            const gitars = gitarRes.data.data || []
+            const kopis = kopiRes.data.data || []
             const transaksis = transaksiRes.data.data || []
 
-            setTotalGitar(gitars.length)
+            setTotalKopi(kopis.length)
             setTotalKategori((kategoriRes.data.data || []).length)
             setTotalSupplier((supplierRes.data.data || []).length)
             setTotalTransaksi(transaksis.length)
-            setStokMenipis(gitars.filter((g: any) => g.stock <= 5))
+            setStokMenipis(kopis.filter((g: any) => g.stock <= 5))
             setTransaksiTerbaru(transaksis.slice(0, 5))
         } catch (error) {
             console.log(error)
@@ -39,15 +39,15 @@ export default function AdminDashboardPage() {
     return (
         <>
             <h4>Admin Dashboard</h4>
-            <p className="text-muted small">Ringkasan data toko gitar Anda.</p>
+            <p className="text-muted small">Ringkasan data toko kopi Anda.</p>
 
             {/* Summary Cards */}
             <div className="row g-3 mt-2">
                 <div className="col-md-3 col-sm-6">
                     <div className="card border-0 shadow-sm">
                         <div className="card-body">
-                            <p className="text-muted small mb-1">Total Gitar</p>
-                            <h3 className="fw-bold mb-0">{totalGitar}</h3>
+                            <p className="text-muted small mb-1">Total Kopi</p>
+                            <h3 className="fw-bold mb-0">{totalKopi}</h3>
                         </div>
                     </div>
                 </div>

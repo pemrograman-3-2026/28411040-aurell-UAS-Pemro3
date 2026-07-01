@@ -21,7 +21,7 @@ export default function CreateKategoriPage() {
 
     return (
         <div>
-            <h4>Tambah Kategori Gitar</h4>
+            <h4>Tambah Kategori Kopi</h4>
 
             <div className="row">
                 <div className="col-md-6">
@@ -33,7 +33,7 @@ export default function CreateKategoriPage() {
                                 className="form-control form-control-sm py-2"
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
-                                placeholder="Contoh: Akustik, Elektrik, Bass"
+                                placeholder="Contoh: Arabica, Robusta, Blend"
                                 required
                             />
                         </div>

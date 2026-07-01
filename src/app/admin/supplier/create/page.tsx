@@ -35,7 +35,7 @@ export default function CreateSupplierPage() {
                                 className="form-control form-control-sm py-2"
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
-                                placeholder="Contoh: PT. Gitar Nusantara"
+                                placeholder="Contoh: PT. Kopi Nusantara"
                                 required
                             />
                         </div>

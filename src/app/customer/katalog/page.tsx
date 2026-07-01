@@ -3,7 +3,7 @@ import { api } from "@/lib/axios"
 import Link from "next/link"
 import { useEffect, useState } from "react"
 
-interface IGitar {
+interface IKopi {
     id: number
     name: string
     brand: string
@@ -15,7 +15,7 @@ interface IGitar {
 }
 
 export default function KatalogPage() {
-    const [gitars, setGitars] = useState<IGitar[]>([])
+    const [kopis, setKopis] = useState<IKopi[]>([])
     const [loading, setLoading] = useState(true)
 
     useEffect(() => {
@@ -24,8 +24,8 @@ export default function KatalogPage() {
 
     const getData = async () => {
         try {
-            const res = await api.get('guitar')
-            setGitars(res.data.data as IGitar[])
+            const res = await api.get('kopi')
+            setKopis(res.data.data as IKopi[])
         } catch (error) {
             console.log(error)
         } finally {
@@ -37,16 +37,16 @@ export default function KatalogPage() {
 
     return (
         <div>
-            <h4>Katalog Gitar</h4>
-            <p className="text-muted small">Pilih gitar yang Anda inginkan dan beli sekarang.</p>
+            <h4>Katalog Kopi</h4>
+            <p className="text-muted small">Pilih kopi yang Anda inginkan dan beli sekarang.</p>
 
             <table className="table mt-4 table-striped table-hover">
                 <thead>
                     <tr>
-                        <td>Nama Gitar</td>
+                        <td>Nama Kopi</td>
                         <td>Brand</td>
-                        <td>Tipe</td>
-                        <td>Senar</td>
+                        <td>Jenis</td>
+                        <td>Berat</td>
                         <td>Kategori</td>
                         <td>Harga</td>
                         <td>Stok</td>
@@ -54,23 +54,23 @@ export default function KatalogPage() {
                     </tr>
                 </thead>
                 <tbody>
-                    {gitars.map((gitar) => (
-                        <tr key={gitar.id}>
-                            <td>{gitar.name}</td>
-                            <td>{gitar.brand}</td>
-                            <td>{gitar.type}</td>
-                            <td>{gitar.strings} Senar</td>
-                            <td>{gitar.category?.name}</td>
-                            <td>Rp {Number(gitar.price).toLocaleString('id-ID')}</td>
+                    {kopis.map((kopi) => (
+                        <tr key={kopi.id}>
+                            <td>{kopi.name}</td>
+                            <td>{kopi.brand}</td>
+                            <td>{kopi.type}</td>
+                            <td>{kopi.strings} Gram</td>
+                            <td>{kopi.category?.name}</td>
+                            <td>Rp {Number(kopi.price).toLocaleString('id-ID')}</td>
                             <td>
-                                <span className={`badge ${gitar.stock > 0 ? 'bg-success' : 'bg-danger'}`}>
-                                    {gitar.stock > 0 ? gitar.stock : 'Habis'}
+                                <span className={`badge ${kopi.stock > 0 ? 'bg-success' : 'bg-danger'}`}>
+                                    {kopi.stock > 0 ? kopi.stock : 'Habis'}
                                 </span>
                             </td>
                             <td>
-                                {gitar.stock > 0 ? (
+                                {kopi.stock > 0 ? (
                                     <Link
-                                        href={`/customer/katalog/beli/${gitar.id}`}
+                                        href={`/customer/katalog/beli/${kopi.id}`}
                                         className="btn btn-success btn-sm"
                                     >
                                         Beli

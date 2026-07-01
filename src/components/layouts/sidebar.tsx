@@ -20,7 +20,7 @@ export default function Sidebar(
             className={`sidebar ${isOpen ? "open" : ""} ${collapsed ? "collapsed" : ""}`}
         >
             <div className="sidebar-brand">
-                {!collapsed && <span className="brand-name">Toko Gitar</span>}
+                {!collapsed && <span className="brand-name">Toko Kopi</span>}
                 <button
                     className="btn d-md-none ms-auto"
                     style={{ color: "white" }}

@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Toko Gitar Admin Dashboard",
-  description: "Sistem Manajemen Toko Gitar",
+  title: "Toko Kopi Admin Dashboard",
+  description: "Sistem Manajemen Toko Kopi",
 };
 
 export default function RootLayout({

@@ -8,7 +8,7 @@ interface ITransactionItem {
     quantity: number
     price: number
     subtotal: number
-    guitar: {
+    kopi: {
         id: number
         name: string
         brand: string
@@ -70,7 +70,7 @@ export default function AdminTransaksiPage() {
     return (
         <div>
             <h4>Data Transaksi</h4>
-            <p className="text-muted small">Kelola seluruh transaksi customer di toko gitar.</p>
+            <p className="text-muted small">Kelola seluruh transaksi customer di toko kopi.</p>
 
             <table className="table mt-4 table-striped table-hover">
                 <thead>
@@ -78,7 +78,7 @@ export default function AdminTransaksiPage() {
                         <td>ID</td>
                         <td>Customer</td>
                         <td>Tanggal</td>
-                        <td>Daftar Gitar</td>
+                        <td>Daftar Kopi</td>
                         <td>Total Harga</td>
                         <td>Status</td>
                         <td>Ubah Status</td>
@@ -98,7 +98,7 @@ export default function AdminTransaksiPage() {
                             <td>
                                 {trx.items?.map((item) => (
                                     <div key={item.id} className="small">
-                                        {item.guitar?.name} ({item.guitar?.brand}) x {item.quantity}
+                                        {item.kopi?.name} ({item.kopi?.brand}) x {item.quantity}
                                     </div>
                                 ))}
                             </td>

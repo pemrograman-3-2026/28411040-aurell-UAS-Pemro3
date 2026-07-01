@@ -41,7 +41,7 @@ export default function Login() {
       >
         <div className="card-body p-4 p-md-5">
           <div className="d-flex align-items-center justify-content-center flex-column">
-            <h5 className="fw-bold mb-1">Toko Gitar</h5>
+            <h5 className="fw-bold mb-1">Toko Kopi</h5>
             <p className="text-muted small mb-4">Masuk ke Panel Admin</p>
           </div>
 
@@ -75,7 +75,7 @@ export default function Login() {
             <button
               type="submit"
               className="btn w-100 py-2 text-white fw-semibold"
-              style={{ background: "#10b981", borderRadius: "8px" }}
+              style={{ background: "#6f4e37", borderRadius: "8px" }}
               suppressHydrationWarning={true}
             >
               Masuk

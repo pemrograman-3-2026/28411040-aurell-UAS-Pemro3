@@ -5,7 +5,7 @@ import Image from "next/image"
 import { useParams, useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 
-interface IGitar {
+interface IKopi {
     id: number
     name: string
     brand: string
@@ -18,22 +18,22 @@ interface IGitar {
     supplier: { id: number; name: string }
 }
 
-export default function BeliGitarPage() {
+export default function BeliKopiPage() {
     const { id } = useParams()
     const router = useRouter()
-    const [gitar, setGitar] = useState<IGitar | null>(null)
+    const [kopi, setKopi] = useState<IKopi | null>(null)
     const [quantity, setQuantity] = useState(1)
     const [loading, setLoading] = useState(true)
     const [submitting, setSubmitting] = useState(false)
 
     useEffect(() => {
-        getGitar()
+        getKopi()
     }, [])
 
-    const getGitar = async () => {
+    const getKopi = async () => {
         try {
-            const res = await api.get(`guitar/${id}`)
-            setGitar(res.data.data as IGitar)
+            const res = await api.get(`kopi/${id}`)
+            setKopi(res.data.data as IKopi)
         } catch (error) {
             console.log(error)
         } finally {
@@ -61,7 +61,7 @@ export default function BeliGitarPage() {
         try {
             const res = await api.post('transaction', {
                 id_user: user.id_user,
-                items: [{ id_guitar: gitar!.id, quantity }]
+                items: [{ id_kopi: kopi!.id, quantity }]
             })
             showToast(res.data.message, 'success')
             router.push('/customer/transaksi')
@@ -72,21 +72,21 @@ export default function BeliGitarPage() {
         }
     }
 
-    if (loading) return <p className="text-muted">Memuat data gitar...</p>
-    if (!gitar) return <p className="text-danger">Gitar tidak ditemukan.</p>
+    if (loading) return <p className="text-muted">Memuat data kopi...</p>
+    if (!kopi) return <p className="text-danger">Kopi tidak ditemukan.</p>
 
-    const subtotal = gitar.price * quantity
+    const subtotal = kopi.price * quantity
 
     return (
         <div>
-            <h4>Beli Gitar</h4>
+            <h4>Beli Kopi</h4>
 
             <div className="row mt-3 g-4">
                 <div className="col-md-5">
-                    {gitar.imageUrl ? (
+                    {kopi.imageUrl ? (
                         <Image
-                            src={gitar.imageUrl.startsWith('http') ? gitar.imageUrl : `${imageURL}/uploads/${gitar.imageUrl}`}
-                            alt={gitar.name}
+                            src={kopi.imageUrl.startsWith('http') ? kopi.imageUrl : `${imageURL}/uploads/${kopi.imageUrl}`}
+                            alt={kopi.name}
                             width={400}
                             height={300}
                             unoptimized
@@ -102,12 +102,12 @@ export default function BeliGitarPage() {
                 </div>
 
                 <div className="col-md-7">
-                    <h5 className="fw-bold">{gitar.name}</h5>
-                    <p className="text-muted mb-1">{gitar.brand} • {gitar.type}</p>
-                    <p className="text-muted small mb-1">{gitar.strings} Senar</p>
-                    <p className="text-muted small mb-2">Kategori: {gitar.category?.name}</p>
-                    <h4 className="text-success fw-bold mb-3">Rp {Number(gitar.price).toLocaleString('id-ID')}</h4>
-                    <p className="small text-muted mb-3">Stok tersedia: <strong>{gitar.stock}</strong></p>
+                    <h5 className="fw-bold">{kopi.name}</h5>
+                    <p className="text-muted mb-1">{kopi.brand} • {kopi.type}</p>
+                    <p className="text-muted small mb-1">{kopi.strings} Gram</p>
+                    <p className="text-muted small mb-2">Kategori: {kopi.category?.name}</p>
+                    <h4 className="text-success fw-bold mb-3">Rp {Number(kopi.price).toLocaleString('id-ID')}</h4>
+                    <p className="small text-muted mb-3">Stok tersedia: <strong>{kopi.stock}</strong></p>
 
                     <form onSubmit={onBeli}>
                         <div className="mb-3">
@@ -117,7 +117,7 @@ export default function BeliGitarPage() {
                                 className="form-control"
                                 value={quantity}
                                 min={1}
-                                max={gitar.stock}
+                                max={kopi.stock}
                                 onChange={(e) => setQuantity(parseInt(e.target.value) || 1)}
                                 required
                             />
@@ -138,7 +138,8 @@ export default function BeliGitarPage() {
                             </button>
                             <button
                                 type="submit"
-                                className="btn btn-success flex-grow-1"
+                                className="btn text-white flex-grow-1"
+                                style={{ background: "#6f4e37" }}
                                 disabled={submitting}
                             >
                                 {submitting ? 'Memproses...' : 'Konfirmasi Pembelian'}
