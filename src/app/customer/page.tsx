@@ -39,7 +39,7 @@ export default function CustomerDashboardPage() {
             <h4>Selamat Datang</h4>
             <p className="text-muted small">Gunakan menu di samping untuk menjelajahi katalog kopi atau melihat riwayat transaksi Anda.</p>
 
-            {/* Gitar Terbaru */}
+            {/* Kopi Terbaru */}
             <div className="card border-0 shadow-sm mt-4">
                 <div className="card-header bg-white d-flex justify-content-between align-items-center">
                     <span className="fw-semibold small">Kopi Terbaru</span>

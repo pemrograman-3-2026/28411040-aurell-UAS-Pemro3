@@ -1,18 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 
 interface IUser {
-    name: string
-    email: string
-    role: 'admin' | 'customer'
+    name: string;
+    email: string;
+    role: 'admin' | 'customer';
 }
 
 export default function proxy(request: NextRequest) {
     const userCookie = request.cookies.get("user")?.value;
     const { pathname } = request.nextUrl;
-    console.log(pathname)
-    const toCustomerPage = pathname.startsWith("/customer")
-    const toAdminPage = pathname.startsWith("/admin")
-    const isNeedSession = toCustomerPage || toAdminPage
+    const toCustomerPage = pathname.startsWith("/customer");
+    const toAdminPage = pathname.startsWith("/admin");
+    const isNeedSession = toCustomerPage || toAdminPage;
 
     if (isNeedSession) {
         if (!userCookie) {
@@ -20,7 +19,9 @@ export default function proxy(request: NextRequest) {
         }
 
         try {
-            const user = JSON.parse(userCookie) as IUser;
+            // Cookie might be URI encoded
+            const decodedCookie = userCookie.startsWith('%') ? decodeURIComponent(userCookie) : userCookie;
+            const user = JSON.parse(decodedCookie) as IUser;
             if (toAdminPage && user.role !== 'admin') {
                 return NextResponse.redirect(new URL("/", request.url));
             }
@@ -32,7 +33,7 @@ export default function proxy(request: NextRequest) {
         }
     }
 
-    return NextResponse.next()
+    return NextResponse.next();
 }
 
 export const config = {
@@ -40,4 +41,4 @@ export const config = {
         '/admin/:path*',
         '/customer/:path*',
     ]
-}
+};
